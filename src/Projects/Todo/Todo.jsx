@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Todo.css"
 import { MdCheck } from "react-icons/md";
 import { MdDeleteForever } from "react-icons/md";
 const Todo = () => {
     const [inputValue, setInputValue] = useState("");
     const [task, setTask] = useState([]);
+
+    const [dateTime, setDateTime] = useState();
 
 
     const handleInputChange = (value) => {
@@ -23,12 +25,27 @@ const Todo = () => {
         setTask((prevTask) => [...prevTask, inputValue]);
         setInputValue("");
     };
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+
+            const now = new Date();
+            const formatedDate = now.toLocaleDateString();
+            const formatedTime = now.toLocaleTimeString();
+            setDateTime(`${formatedDate}-${formatedTime}`)
+
+        }, 1000);
+        return () => clearInterval(interval);
+    }, [])
+
+
     return (
         <>
             <section className="todo-container">
                 <header>
                     <h1>Todo List</h1>
                 </header>
+                <h2 className="date-time">{dateTime}</h2>
                 <section className="form" onSubmit={handleFormSubmit}>
                     <form >
                         <div>
